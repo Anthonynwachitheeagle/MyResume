@@ -3,20 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Anthony Nwachi, Ethical Hacker, Cybersecurity Analyst and Instructor based in Enugu, Nigeria.">
-<title>Anthony Nwachi | Ethical Hacker &amp; Cybersecurity Analyst</title>
+<meta name="description" content="Anthony Nwachi, Ethical Hacker, Cybersecurity Analyst and Instructor, Enugu, Nigeria.">
+<title>Anthony Nwachi | Cybersecurity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f5f7fb;
-    --surface: #ffffff;
-    --surface-2: #eef2f8;
-    --text: #141a26;
-    --muted: #5a6478;
-    --accent: #0b7a72;
-    --accent-2: #3457d5;
-    --accent-soft: #daf2ef;
-    --border: #dfe5ee;
-    --shadow: 0 10px 30px rgba(20, 26, 38, 0.08);
+    --bg: #f4f3ee;
+    --ink: #111312;
+    --muted: #5d625e;
+    --line: #d9d7cd;
+    --panel: #ebeae3;
+    --accent: #4a7a00;
+    --sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     color-scheme: light;
     box-sizing: border-box;
     padding-top: env(safe-area-inset-top, 0px);
@@ -24,342 +25,326 @@
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #0b0f16;
-      --surface: #131a24;
-      --surface-2: #1a2330;
-      --text: #e8edf5;
-      --muted: #9ba6b8;
-      --accent: #2dd4bf;
-      --accent-2: #8fa6ff;
-      --accent-soft: #123a37;
-      --border: #243041;
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --bg: #0c0e0d;
+      --ink: #eef0ea;
+      --muted: #9aa198;
+      --line: #262a27;
+      --panel: #151816;
+      --accent: #c8f560;
       color-scheme: dark;
     }
   }
   :root[data-theme="dark"] {
-    --bg: #0b0f16;
-    --surface: #131a24;
-    --surface-2: #1a2330;
-    --text: #e8edf5;
-    --muted: #9ba6b8;
-    --accent: #2dd4bf;
-    --accent-2: #8fa6ff;
-    --accent-soft: #123a37;
-    --border: #243041;
-    --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    --bg: #0c0e0d;
+    --ink: #eef0ea;
+    --muted: #9aa198;
+    --line: #262a27;
+    --panel: #151816;
+    --accent: #c8f560;
     color-scheme: dark;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
   body {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100%;
+    font-family: var(--sans); background: var(--bg); color: var(--ink);
+    line-height: 1.6; min-height: 100vh; -webkit-font-smoothing: antialiased;
   }
-  a { color: var(--accent); }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 0 1.1rem 3rem; }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.25rem; }
+  .mono { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.02em; }
+  .label { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; }
 
-  /* Sticky nav */
-  nav.bar {
-    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
-    background: color-mix(in srgb, var(--bg) 85%, transparent);
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border);
+  /* Top bar */
+  .topbar {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+    background: var(--bg); border-bottom: 1px solid var(--line);
   }
-  nav.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding-top: 0.7rem; padding-bottom: 0.7rem; }
-  .brand { font-weight: 800; letter-spacing: -0.01em; text-decoration: none; color: var(--text); }
-  .links { display: flex; gap: 0.2rem; flex-wrap: wrap; }
-  .links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; padding: 0.35rem 0.6rem; border-radius: 8px; }
-  .links a:hover { color: var(--text); background: var(--surface-2); }
+  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; gap: 1rem; }
+  .mark { font-family: var(--mono); font-weight: 500; font-size: 0.95rem; text-decoration: none; }
+  .mark span { color: var(--accent); }
+  .nav { display: flex; gap: 1.1rem; }
+  .nav a { text-decoration: none; color: var(--muted); font-family: var(--mono); font-size: 0.8rem; }
+  .nav a:hover { color: var(--ink); }
   #themeToggle {
-    font: inherit; font-size: 0.85rem; cursor: pointer; white-space: nowrap;
-    background: var(--surface); color: var(--text); border: 1px solid var(--border);
-    border-radius: 999px; padding: 0.4rem 0.85rem;
+    font-family: var(--mono); font-size: 0.78rem; cursor: pointer; white-space: nowrap;
+    background: transparent; color: var(--ink); border: 1px solid var(--line);
+    padding: 0.4rem 0.7rem; border-radius: 6px;
   }
 
   /* Hero */
-  .hero {
-    margin-top: 1.5rem; padding: 2.2rem 1.6rem; border-radius: 20px;
-    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
-    color: #fff; box-shadow: var(--shadow); position: relative; overflow: hidden;
+  .hero { padding: 4.5rem 0 3rem; }
+  .status { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
+  h1 {
+    font-size: clamp(3.2rem, 11vw, 8.5rem); font-weight: 700; line-height: 0.92;
+    letter-spacing: -0.045em; margin: 1.2rem 0 1.5rem;
   }
-  .hero::after {
-    content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px;
-    border-radius: 50%; background: rgba(255,255,255,0.12);
+  h1 .thin { color: var(--muted); font-weight: 400; }
+  .role { font-family: var(--mono); font-size: clamp(0.85rem, 2vw, 1rem); color: var(--accent); }
+  .intro {
+    margin-top: 1.5rem; max-width: 640px; font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+    color: var(--ink); line-height: 1.5;
   }
-  .eyebrow { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.78rem; opacity: 0.9; font-weight: 700; }
-  .hero h1 { font-size: clamp(2rem, 6vw, 3.1rem); line-height: 1.1; margin: 0.5rem 0 0.4rem; letter-spacing: -0.02em; }
-  .hero .role { font-size: clamp(1rem, 2.6vw, 1.2rem); opacity: 0.95; font-weight: 600; }
-  .hero .summary { margin-top: 1rem; max-width: 62ch; opacity: 0.92; }
-  .cta { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.4rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 2rem; }
   .btn {
-    display: inline-block; text-decoration: none; font-weight: 700; font-size: 0.95rem;
-    padding: 0.65rem 1.1rem; border-radius: 10px; border: 1px solid transparent; cursor: pointer; font-family: inherit;
+    font-family: var(--mono); font-size: 0.85rem; text-decoration: none; cursor: pointer;
+    padding: 0.8rem 1.2rem; border-radius: 6px; border: 1px solid var(--ink);
+    background: var(--ink); color: var(--bg);
   }
-  .btn-light { background: #fff; color: #0b3b38; }
-  .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.4); }
-  .meta { margin-top: 1.2rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.1rem; font-size: 0.92rem; opacity: 0.95; }
+  .btn.ghost { background: transparent; color: var(--ink); }
+  .btn:hover { opacity: 0.85; }
 
-  /* Stats */
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
-  .stat {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-    padding: 1.1rem; box-shadow: var(--shadow);
+  /* Figures */
+  .figures {
+    display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
   }
-  .stat .num { font-size: 1.9rem; font-weight: 800; color: var(--accent); letter-spacing: -0.02em; line-height: 1.1; }
-  .stat .lbl { color: var(--muted); font-size: 0.88rem; margin-top: 0.35rem; }
+  .fig { padding: 1.6rem 1rem; border-right: 1px solid var(--line); }
+  .fig:nth-child(2n) { border-right: 0; }
+  .fig:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .fig .n { font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+  .fig .n em { font-style: normal; color: var(--accent); }
+  .fig .t { color: var(--muted); font-size: 0.92rem; margin-top: 0.5rem; max-width: 22ch; }
 
-  /* Layout */
-  .grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1rem; }
-  @media (min-width: 820px) {
-    .grid { grid-template-columns: 2fr 1fr; align-items: start; }
-  }
-  section.card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-    padding: 1.3rem 1.4rem; box-shadow: var(--shadow); scroll-margin-top: 4.5rem;
-  }
-  h2 {
-    font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.12em;
-    color: var(--accent); margin-bottom: 0.9rem; display: flex; align-items: center; gap: 0.5rem;
-  }
-  h2::after { content: ""; flex: 1; height: 1px; background: var(--border); }
-  p { color: var(--text); }
-
-  /* Skills */
-  .skill-group { margin-bottom: 0.95rem; }
-  .skill-group:last-child { margin-bottom: 0; }
-  .skill-group h3 { font-size: 0.95rem; margin-bottom: 0.4rem; }
-  .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-  .chip {
-    font-size: 0.84rem; padding: 0.25rem 0.65rem; border-radius: 999px;
-    background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
-  }
-  .chip.hl { background: var(--accent-soft); color: var(--accent); border-color: transparent; font-weight: 600; }
+  /* Sections */
+  section { padding: 4rem 0 0; }
+  .sec-head { display: flex; align-items: baseline; gap: 1rem; border-bottom: 1px solid var(--ink); padding-bottom: 0.7rem; margin-bottom: 1.6rem; }
+  .sec-head h2 { font-size: clamp(1.6rem, 4vw, 2.3rem); font-weight: 700; letter-spacing: -0.03em; }
+  .sec-head .label { margin-left: auto; }
 
   /* Timeline */
-  .timeline { position: relative; padding-left: 1.2rem; }
-  .timeline::before {
-    content: ""; position: absolute; left: 0.22rem; top: 0.4rem; bottom: 0.4rem; width: 2px;
-    background: linear-gradient(var(--accent), var(--accent-2));
-  }
-  .job { position: relative; margin-bottom: 1.4rem; }
-  .job:last-child { margin-bottom: 0; }
-  .job::before {
-    content: ""; position: absolute; left: -1.2rem; top: 0.45rem; width: 12px; height: 12px;
-    border-radius: 50%; background: var(--surface); border: 3px solid var(--accent);
-  }
-  .job-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.2rem 0.8rem; align-items: baseline; }
-  .job-title { font-weight: 700; font-size: 1.02rem; }
-  .org { color: var(--accent-2); font-weight: 600; font-size: 0.93rem; }
-  .date {
-    color: var(--muted); font-size: 0.82rem; font-weight: 600;
-    background: var(--surface-2); padding: 0.15rem 0.55rem; border-radius: 999px; white-space: nowrap;
-  }
-  ul.points { padding-left: 1.1rem; margin-top: 0.4rem; color: var(--text); }
-  ul.points li { margin: 0.3rem 0; }
+  .job { display: grid; grid-template-columns: 170px 1fr; gap: 1.5rem; padding: 1.7rem 0; border-bottom: 1px solid var(--line); }
+  .job:last-child { border-bottom: 0; }
+  .when { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); padding-top: 0.25rem; }
+  .when strong { display: block; color: var(--ink); font-weight: 500; font-size: 0.95rem; }
+  .job h3 { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em; }
+  .job .org { color: var(--accent); font-family: var(--mono); font-size: 0.88rem; margin-top: 0.2rem; }
+  .job ul { margin-top: 0.8rem; padding-left: 0; list-style: none; }
+  .job li { position: relative; padding-left: 1.2rem; margin: 0.45rem 0; color: var(--ink); font-size: 0.97rem; }
+  .job li::before { content: "/"; position: absolute; left: 0; color: var(--accent); font-family: var(--mono); }
 
-  /* Sidebar items */
-  .side-item { padding: 0.7rem 0; border-bottom: 1px solid var(--border); }
-  .side-item:last-child { border-bottom: 0; padding-bottom: 0; }
-  .side-item:first-child { padding-top: 0; }
-  .side-item strong { display: block; }
-  .side-item span { color: var(--muted); font-size: 0.92rem; }
-  .project { background: var(--surface-2); border-radius: 12px; padding: 1rem; }
-  .project h3 { font-size: 0.98rem; margin-bottom: 0.4rem; }
-  .project ul { padding-left: 1.05rem; color: var(--text); font-size: 0.95rem; }
-  .project li { margin: 0.25rem 0; }
+  /* Capabilities */
+  .caps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+  .cap { padding: 1.4rem 1.2rem 1.4rem 0; border-bottom: 1px solid var(--line); }
+  .cap h3 { font-size: 1.02rem; font-weight: 500; }
+  .cap p { margin-top: 0.5rem; font-family: var(--mono); font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
 
-  footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 2rem; }
+  /* Project */
+  .project {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 1.6rem;
+  }
+  .project h3 { font-size: 1.4rem; letter-spacing: -0.02em; font-weight: 700; }
+  .project ul { margin-top: 1rem; list-style: none; padding: 0; }
+  .project li { padding-left: 1.2rem; position: relative; margin: 0.5rem 0; }
+  .project li::before { content: "/"; position: absolute; left: 0; color: var(--accent); font-family: var(--mono); }
+  .tags { margin-top: 1.2rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tags span { font-family: var(--mono); font-size: 0.75rem; border: 1px solid var(--line); padding: 0.2rem 0.55rem; border-radius: 4px; color: var(--muted); }
 
-  @media (max-width: 560px) {
-    .links { display: none; }
-    .hero { padding: 1.6rem 1.2rem; }
-    section.card { padding: 1.1rem; }
+  /* Education */
+  .edu { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+  .edu div { border: 1px solid var(--line); border-radius: 10px; padding: 1.4rem; }
+  .edu h3 { font-size: 1.15rem; font-weight: 700; }
+  .edu p { color: var(--muted); font-size: 0.93rem; margin-top: 0.4rem; }
+
+  footer { margin-top: 5rem; padding: 2rem 0 3rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; color: var(--muted); font-family: var(--mono); font-size: 0.8rem; }
+
+  @media (max-width: 720px) {
+    .nav { display: none; }
+    .hero { padding-top: 3rem; }
+    .job { grid-template-columns: 1fr; gap: 0.5rem; }
+    .when { padding-top: 0; }
+    .fig { padding: 1.2rem 0.6rem; }
+    .fig .n { font-size: 2.2rem; }
   }
   @media print {
-    nav.bar, .cta, #themeToggle { display: none !important; }
+    .topbar, .actions, #themeToggle { display: none !important; }
     body { background: #fff; color: #000; }
-    .hero { background: #fff; color: #000; box-shadow: none; border: 1px solid #ccc; }
-    .hero .btn { display: none; }
-    section.card, .stat { box-shadow: none; }
+    :root { --bg: #fff; --ink: #000; --muted: #444; --line: #bbb; --panel: #fff; --accent: #000; }
+    .job, .project, .edu div { break-inside: avoid; }
   }
 </style>
 </head>
 <body>
 
-<nav class="bar">
+<div class="topbar">
   <div class="wrap">
-    <a class="brand" href="#top">Anthony Nwachi</a>
-    <div class="links">
+    <a class="mark" href="#top">AN<span>/</span>sec</a>
+    <nav class="nav">
       <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#projects">Project</a>
       <a href="#education">Education</a>
-    </div>
-    <button id="themeToggle" type="button" aria-label="Toggle dark mode">Dark mode</button>
+    </nav>
+    <button id="themeToggle" type="button">Dark</button>
   </div>
-</nav>
+</div>
 
 <main class="wrap" id="top">
 
   <header class="hero">
-    <div class="eyebrow">Cybersecurity Professional</div>
-    <h1>Anthony Nwachi</h1>
-    <div class="role">Ethical Hacker &middot; Cybersecurity Analyst &middot; Cybersecurity Instructor</div>
-    <p class="summary">I secure enterprise systems and train the next generation of security professionals. Over three years across financial, technology, and government sectors, with a focus on penetration testing, SIEM monitoring, incident response, and NDPA-aligned compliance.</p>
-    <div class="cta">
-      <a class="btn btn-light" href="mailto:nwachianthony22@gmail.com">Email Me</a>
-      <button class="btn btn-ghost" type="button" onclick="window.print()">Download PDF</button>
-    </div>
-    <div class="meta">
-      <span>Enugu, Nigeria</span>
-      <span>nwachianthony22@gmail.com</span>
-      <span>CEH Certified</span>
+    <div class="status label"><span class="dot"></span>Available for security and AI evaluation work</div>
+    <h1>Anthony<br><span class="thin">Nwachi.</span></h1>
+    <div class="role">Ethical Hacker &nbsp;/&nbsp; Cybersecurity Analyst &nbsp;/&nbsp; Cybersecurity Instructor</div>
+    <p class="intro">I find and fix security weaknesses in enterprise systems, then teach people to do the same. Over three years across financial, technology, and government sectors, with a focus on penetration testing, SIEM monitoring, and incident response aligned to the Nigeria Data Protection Act.</p>
+    <div class="actions">
+      <a class="btn" href="mailto:nwachianthony22@gmail.com">Email nwachianthony22@gmail.com</a>
+      <a class="btn ghost" href="https://github.com/Anthonynwachitheeagle" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn ghost" href="https://anthonynwachitheeagle.github.io/blog/" target="_blank" rel="noopener">Blog</a>
+      <button class="btn ghost" type="button" onclick="window.print()">Save as PDF</button>
     </div>
   </header>
 
-  <div class="stats">
-    <div class="stat"><div class="num">200+</div><div class="lbl">Vulnerabilities identified in pentests</div></div>
-    <div class="stat"><div class="num">95%</div><div class="lbl">Potential intrusion attempts detected and handled via Splunk SIEM</div></div>
-    <div class="stat"><div class="num">25%</div><div class="lbl">Reduction in assessment time through Python automation</div></div>
-    <div class="stat"><div class="num">60+</div><div class="lbl">AI evaluation tasks completed at a 4–5 quality rating</div></div>
+  <div class="figures">
+    <div class="fig"><div class="n">200<em>+</em></div><div class="t">Vulnerabilities identified in web and network penetration tests</div></div>
+    <div class="fig"><div class="n">95<em>%</em></div><div class="t">Potential intrusion attempts detected and handled with Splunk SIEM</div></div>
+    <div class="fig"><div class="n">25<em>%</em></div><div class="t">Less assessment time after building Python automation for scanning</div></div>
+    <div class="fig"><div class="n">60<em>+</em></div><div class="t">AI evaluation tasks completed at a quality rating of 4 to 5</div></div>
   </div>
 
-  <div class="grid">
+  <section id="experience">
+    <div class="sec-head"><h2>Experience</h2><span class="label">01</span></div>
 
-    <div>
-      <section class="card" id="experience">
-        <h2>Professional Experience</h2>
-        <div class="timeline">
-
-          <div class="job">
-            <div class="job-head"><div><div class="job-title">AI Trainer and Data Annotator</div><div class="org">Outlier</div></div><span class="date">May 2026 – Present</span></div>
-            <ul class="points">
-              <li>Project Aether: Evaluated AI model responses, images, and model answers for accuracy, quality, and adherence to task guidelines.</li>
-              <li>Completed more than 60 evaluation tasks, maintaining a quality rating of 4–5 across submitted work.</li>
-            </ul>
-          </div>
-
-          <div class="job">
-            <div class="job-head"><div><div class="job-title">AI Trainer and Data Annotator</div><div class="org">Handshake AI</div></div><span class="date">May 2026 – Present</span></div>
-            <ul class="points">
-              <li>Project Vega: Evaluated AI model responses, images, and model answers for accuracy, quality, and adherence to task guidelines.</li>
-              <li>Completed more than 60 evaluation tasks, maintaining a quality rating of 4–5 across submitted work.</li>
-            </ul>
-          </div>
-
-          <div class="job">
-            <div class="job-head"><div><div class="job-title">Cybersecurity Instructor</div><div class="org">Digital Dreams (Nigeria)</div></div><span class="date">2025 – Present</span></div>
-            <ul class="points">
-              <li>Deliver training in ethical hacking, SOC operations, digital forensics, and cloud security.</li>
-              <li>Run hands-on labs and real-world simulations using Kali Linux, Nmap, Metasploit, Burp Suite, Wireshark, and Splunk.</li>
-              <li>Guide learners in building Python and Bash scripts for security automation and threat analysis.</li>
-              <li>Contribute to curriculum development to keep content aligned with current threat landscapes and industry standards.</li>
-            </ul>
-          </div>
-
-          <div class="job">
-            <div class="job-head"><div><div class="job-title">Cybersecurity Instructor</div><div class="org">NIIT Enugu</div></div><span class="date">2024 – 2025</span></div>
-            <ul class="points">
-              <li>Delivered hands-on training in ethical hacking, network security, penetration testing, and security principles.</li>
-              <li>Designed and updated curricula with practical labs and assessment projects.</li>
-              <li>Mentored students on career pathways and certifications (CEH, Security+).</li>
-            </ul>
-          </div>
-
-          <div class="job">
-            <div class="job-head"><div><div class="job-title">Cybersecurity Analyst</div><div class="org">CyberGuard Nigeria (Abuja)</div></div><span class="date">2023 – 2024</span></div>
-            <ul class="points">
-              <li>Implemented and managed Splunk SIEM solutions, detecting and responding to 95% of potential intrusion attempts.</li>
-              <li>Led post-incident forensic investigations using Autopsy and FTK, recovering critical data and identifying attack vectors.</li>
-              <li>Worked with developers to integrate DevSecOps practices, reducing vulnerabilities in CI/CD pipelines.</li>
-            </ul>
-          </div>
-
-          <div class="job">
-            <div class="job-head"><div><div class="job-title">Junior Ethical Hacker</div><div class="org">SecureNet Solutions (Lagos)</div></div><span class="date">2022 – 2023</span></div>
-            <ul class="points">
-              <li>Conducted web application and network penetration tests, identifying 200+ vulnerabilities, including XSS, privilege escalation, and misconfigurations.</li>
-              <li>Used Kali Linux, Metasploit, and Burp Suite to assess and report security risks.</li>
-              <li>Built Python scripts to automate vulnerability scanning, reducing assessment time by 25%.</li>
-              <li>Helped clients achieve compliance with the NDPA.</li>
-            </ul>
-          </div>
-
-        </div>
-      </section>
-
-      <section class="card" id="projects" style="margin-top:1rem">
-        <h2>Featured Project</h2>
-        <div class="project">
-          <h3>Security Automation System: Vulnerability Detection and Automated IP Blocking</h3>
-          <ul>
-            <li>Built an automation system in Python and Go, with Bash scripts, that detects vulnerabilities and automatically blocks malicious IP addresses.</li>
-            <li>Integrated Nmap for network scanning and vulnerability detection.</li>
-            <li>Windows support through PowerShell is planned.</li>
-          </ul>
-        </div>
-      </section>
+    <div class="job">
+      <div class="when"><strong>May 2026 – Now</strong>Remote</div>
+      <div>
+        <h3>AI Trainer and Data Annotator</h3>
+        <div class="org">Outlier</div>
+        <ul>
+          <li>Project Aether: evaluated AI model responses, images, and model answers for accuracy, quality, and adherence to task guidelines.</li>
+          <li>Completed more than 60 evaluation tasks, maintaining a quality rating of 4 to 5.</li>
+        </ul>
+      </div>
     </div>
 
-    <aside>
-      <section class="card" id="skills">
-        <h2>Core Skills</h2>
-        <div class="skill-group">
-          <h3>Penetration Testing</h3>
-          <div class="chips">
-            <span class="chip hl">Kali Linux</span><span class="chip hl">Metasploit</span><span class="chip hl">Burp Suite</span><span class="chip">Nmap</span>
-          </div>
-        </div>
-        <div class="skill-group">
-          <h3>Monitoring &amp; Forensics</h3>
-          <div class="chips">
-            <span class="chip hl">Splunk SIEM</span><span class="chip">Wireshark</span><span class="chip">Autopsy</span><span class="chip">FTK</span>
-          </div>
-        </div>
-        <div class="skill-group">
-          <h3>Scripting &amp; Cloud</h3>
-          <div class="chips">
-            <span class="chip hl">Python</span><span class="chip">Go</span><span class="chip">Bash</span><span class="chip">AWS</span><span class="chip">Microsoft Azure</span>
-          </div>
-        </div>
-        <div class="skill-group">
-          <h3>Compliance &amp; Dev</h3>
-          <div class="chips">
-            <span class="chip hl">DevSecOps</span><span class="chip">NDPA</span><span class="chip">Security Best Practices</span>
-          </div>
-        </div>
-        <div class="skill-group">
-          <h3>AI Evaluation</h3>
-          <div class="chips">
-            <span class="chip">Rubric-based grading</span><span class="chip">Accuracy review</span><span class="chip">Image &amp; text annotation</span>
-          </div>
-        </div>
-      </section>
+    <div class="job">
+      <div class="when"><strong>May 2026 – Now</strong>Remote</div>
+      <div>
+        <h3>AI Trainer and Data Annotator</h3>
+        <div class="org">Handshake AI</div>
+        <ul>
+          <li>Project Vega: evaluated AI model responses, images, and model answers for accuracy, quality, and adherence to task guidelines.</li>
+          <li>Completed more than 60 evaluation tasks, maintaining a quality rating of 4 to 5.</li>
+        </ul>
+      </div>
+    </div>
 
-      <section class="card" id="education" style="margin-top:1rem">
-        <h2>Education &amp; Certifications</h2>
-        <div class="side-item">
-          <strong>Higher National Diploma (HND)</strong>
-          <span>Computer Science &middot; Institute of Management and Technology</span>
-        </div>
-        <div class="side-item">
-          <strong>Certified Ethical Hacker (CEH)</strong>
-          <span>EC-Council</span>
-        </div>
-      </section>
-    </aside>
+    <div class="job">
+      <div class="when"><strong>2025 – Now</strong>Digital Dreams</div>
+      <div>
+        <h3>Cybersecurity Instructor</h3>
+        <div class="org">Digital Dreams (Nigeria)</div>
+        <ul>
+          <li>Deliver training in ethical hacking, SOC operations, digital forensics, and cloud security.</li>
+          <li>Run hands-on labs and real-world simulations with Kali Linux, Nmap, Metasploit, Burp Suite, Wireshark, and Splunk.</li>
+          <li>Guide learners in building Python and Bash scripts for security automation and threat analysis.</li>
+          <li>Contribute to curriculum development to keep content aligned with current threat landscapes.</li>
+        </ul>
+      </div>
+    </div>
 
-  </div>
+    <div class="job">
+      <div class="when"><strong>2024 – 2025</strong>NIIT Enugu</div>
+      <div>
+        <h3>Cybersecurity Instructor</h3>
+        <div class="org">NIIT Enugu</div>
+        <ul>
+          <li>Delivered hands-on training in ethical hacking, network security, penetration testing, and security principles.</li>
+          <li>Designed and updated curricula with practical labs and assessment projects.</li>
+          <li>Mentored students on career pathways and certifications, including CEH and Security+.</li>
+        </ul>
+      </div>
+    </div>
 
-  <footer>&copy; Anthony Nwachi &middot; Enugu, Nigeria</footer>
+    <div class="job">
+      <div class="when"><strong>2023 – 2024</strong>Abuja</div>
+      <div>
+        <h3>Cybersecurity Analyst</h3>
+        <div class="org">CyberGuard Nigeria</div>
+        <ul>
+          <li>Implemented and managed Splunk SIEM solutions, detecting and responding to 95% of potential intrusion attempts.</li>
+          <li>Led post-incident forensic investigations with Autopsy and FTK, recovering critical data and identifying attack vectors.</li>
+          <li>Worked with developers to integrate DevSecOps practices, reducing vulnerabilities in CI/CD pipelines.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when"><strong>2022 – 2023</strong>Lagos</div>
+      <div>
+        <h3>Junior Ethical Hacker</h3>
+        <div class="org">SecureNet Solutions</div>
+        <ul>
+          <li>Conducted web application and network penetration tests, identifying 200+ vulnerabilities, including XSS, privilege escalation, and misconfigurations.</li>
+          <li>Used Kali Linux, Metasploit, and Burp Suite to assess and report security risks.</li>
+          <li>Built Python scripts to automate vulnerability scanning, reducing assessment time by 25%.</li>
+          <li>Helped clients achieve compliance with the NDPA.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="capabilities">
+    <div class="sec-head"><h2>Capabilities</h2><span class="label">02</span></div>
+    <div class="caps">
+      <div class="cap"><h3>Penetration Testing</h3><p>Kali Linux, Metasploit, Burp Suite, Nmap</p></div>
+      <div class="cap"><h3>Monitoring and SIEM</h3><p>Splunk, Wireshark</p></div>
+      <div class="cap"><h3>Forensics and Response</h3><p>Autopsy, FTK, incident response</p></div>
+      <div class="cap"><h3>Scripting and Automation</h3><p>Python, Go, Bash</p></div>
+      <div class="cap"><h3>Cloud Security</h3><p>AWS, Microsoft Azure</p></div>
+      <div class="cap"><h3>DevSecOps and Compliance</h3><p>CI/CD security, NDPA, security best practices</p></div>
+      <div class="cap"><h3>AI Evaluation</h3><p>Rubric-based grading, accuracy review, image and text annotation</p></div>
+      <div class="cap"><h3>Teaching</h3><p>Curriculum design, hands-on labs, learner mentoring</p></div>
+      <div class="cap"><h3>Security Tooling</h3><p>OWASP ZAP, Microsoft Sentinel, MITRE ATT&amp;CK</p></div>
+      <div class="cap"><h3>Systems and Scripting</h3><p>Linux administration, PowerShell, SQL, Docker, Git and GitHub</p></div>
+      <div class="cap"><h3>AI Red-Teaming</h3><p>LLM red-teaming, safety evaluation, prompt evaluation, text classification</p></div>
+      <div class="cap"><h3>RLHF and Annotation QA</h3><p>Reinforcement learning from human feedback, annotation guideline compliance, quality assurance, inter-annotator agreement</p></div>
+      <div class="cap"><h3>Data Labeling Tools</h3><p>Label Studio, Labelbox</p></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="sec-head"><h2>Project</h2><span class="label">03</span></div>
+    <div class="project">
+      <h3>Security Automation System</h3>
+      <p class="mono" style="color:var(--muted);margin-top:0.4rem">Vulnerability detection and automated IP blocking</p>
+      <ul>
+        <li>Built an automation system in Python and Go, with Bash scripts, that detects vulnerabilities and automatically blocks malicious IP addresses.</li>
+        <li>Integrated Nmap for network scanning and vulnerability detection.</li>
+        <li>Windows support through PowerShell is planned.</li>
+      </ul>
+      <div class="tags"><span>Python</span><span>Go</span><span>Bash</span><span>Nmap</span><span>PowerShell (planned)</span></div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="sec-head"><h2>Education</h2><span class="label">04</span></div>
+    <div class="edu">
+      <div>
+        <h3>Higher National Diploma (HND)</h3>
+        <p>Computer Science, Institute of Management and Technology</p>
+      </div>
+      <div>
+        <h3>Certified Ethical Hacker (CEH)</h3>
+        <p>Professional certification in ethical hacking</p>
+      </div>
+      <div>
+        <h3>Junior Penetration Tester</h3>
+        <p>TryHackMe certificate</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Anthony Nwachi &middot; Enugu, Nigeria</span>
+    <span><a href="https://github.com/Anthonynwachitheeagle" target="_blank" rel="noopener">GitHub</a> &middot; <a href="https://anthonynwachitheeagle.github.io/blog/" target="_blank" rel="noopener">Blog</a> &middot; nwachianthony22@gmail.com</span>
+  </footer>
 </main>
 
 <script>
   (function () {
     var root = document.documentElement;
     var btn = document.getElementById("themeToggle");
-    var key = "resume-theme";
+    var key = "resume-theme-v3";
     var saved = null;
     try { saved = localStorage.getItem(key); } catch (e) {}
     if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
@@ -369,7 +354,7 @@
       if (forced) return forced === "dark";
       return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
     }
-    function label() { btn.textContent = isDark() ? "Light mode" : "Dark mode"; }
+    function label() { btn.textContent = isDark() ? "Light" : "Dark"; }
     btn.addEventListener("click", function () {
       var next = isDark() ? "light" : "dark";
       root.setAttribute("data-theme", next);
@@ -381,4 +366,3 @@
 </script>
 </body>
 </html>
-
